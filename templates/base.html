@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MC human resorsies{% endblock %}</title>
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+        }
+    </script>
+    <script async type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <!-- Bootstrap CSS (v5.2.3) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <link rel="shortcut icon" href="{% static 'img/logo.jpg' %}" type="image/x-icon">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <!-- Additional Links Block (for page-specific styles or other resources) -->
+    {% block links %}{% endblock %}
+    {% block css %}{% endblock %}
+
+    <style>
+        body {
+           background:white;
+            font-family: Arial, sans-serif;
+        }
+        .navbar-custom {
+            background-color: white;
+            color:black ;
+            margin-top:1.5rem;
+        }
+
+        .navbar-custom .navbar-brand,
+        .navbar-custom .nav-link,
+        .navbar-custom .form-control {
+            font-weight: bolder;
+            color: black;
+            border-radius:10px;
+            font-size: 1rem;
+        }
+.search{
+    width:329px;
+}
+        .navbar-custom .navbar-toggler-icon {
+            filter: invert(0); /* Make toggler icon black */
+        }
+
+        .navbar-custom .btn-outline-success {
+            color: black;
+            border-color: #28a745;
+            max-width: 80px;
+        }
+
+        .navbar-custom .btn-outline-success:hover {
+            background-color: #28a745;
+            color: white;
+        }
+
+        footer {
+            background-color: white; 
+            color: black;
+        }
+        @media (max-width: 768px) {
+            .navbar-custom .form-control {
+                width: 200px; 
+                margin-right: 10px; 
+            }
+        } 
+        /* Initial state: Circular with emoji only */
+        .complaint-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ffffff;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            font-family: 'Arial', sans-serif;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease-in-out;
+            overflow: hidden;
+        }
+        
+        /* Expanded state: Rectangle with form */
+        .complaint-box.expanded {
+            width: 320px;
+            height: auto;
+            border-radius: 12px;
+            padding: 15px;
+            display: block;
+        }
+        
+        /* Header section */
+        .complaint-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        /* Content section */
+        .complaint-content {
+            display: none; /* Initially hidden */
+            margin-top: 10px;
+        }
+        
+        /* Button styles */
+        #toggle-button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+        }
+     
+
+    /* Hide the Google Translate logo (optional) */
+.goog-logo-link {
+    display: none !important;
+}
+
+.goog-te-gadget {
+    font-size: 0; 
+}
+
+#google_translate_element select {
+    padding: 5px;
+    border-radius: 5px;
+    background-color: #f8f9fa; /* Match your theme */
+    border: 1px solid #ced4da;
+    max-width: 100px !important;
+}
+
+@media (max-width: 576px) {
+    .navbar-custom .nav-item {
+        padding: 5px 0;
+    }
+   
+}
+.marketing-strip {
+    background-color: #007bff; /* Blue background */
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1050; /* Keeps it on top */
+    overflow: hidden;
+    word-spacing: 5px;
+}
+
+.marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Makes it scroll endlessly */
+}
+
+@keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+    </style>
+</head>
+<body>
+    <div id="preloader"></div>
+
+        <!-- Marketing Strip -->
+        <div class="marketing-strip">
+            <div class="marquee">
+                Now you can get a job in North Cyprus from all Asian countries!
+            </div>
+        </div>
+
+ <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom ">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'home' %}"><img src="{% static 'img/logo.jpg' %}" alt=" Logo" style="width: 4rem;" class="img-fluid"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto flex-grow-1">
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="{% url 'home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'about' %}">About</a>
+                </li>
+                <li class="nav-item ">
+                    <a class="nav-link" href="{% url 'contact' %}">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                    <div id="google_translate_element"></div>
+                </li>
+            </ul>
+            
+            <form class="d-flex search" role="search" method="GET" action="{% url 'search_results' %}">
+                <input class="form-control me-2 bg-dark text-white border-0 p-2 px-2" type="search" name="q" placeholder="Search For a Job or Worker" aria-label="Search">
+                <button class="btn btn-outline-success search" type="submit">Search</button>
+            </form>
+
+            <ul class="navbar-nav ms-3">
+                {% if user.is_authenticated %}
+                {% if user.user_type == 'freelancer' %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarProfileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        {% if profile and profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" alt="Profile" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                        {% else %}
+                        <img src="{% static 'img/default-icon.png' %}" alt="Profile" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                        {% endif %}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarProfileDropdown">
+                        <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
+                        <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+                    </ul>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+                </li>
+                {% endif %}
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'signup' %}">Apply For a Job</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-outline-success" href="{% url 'login' %}">Join</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+    <div class="container mt-1">
+        {% if messages %}
+            <div id="message-container">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+    <main class="container mt-0">
+        {% block content %}
+        <!-- Page-specific content will go here -->
+        {% endblock %}
+    </main>
+
+<!-- Complaint Box Form -->
+<div id="complaint-box" class="complaint-box minimized">
+    <div class="complaint-box-header">
+        <span id="header-text">📩</span> <!-- Emoji only in minimized state -->
+        <button id="toggle-button" class="minus" style="display: none;">➖</button> <!-- Hide minus sign initially -->
+    </div>
+    
+    <!-- Success message container -->
+    <div id="success-message" style="display:none; color:green; margin-bottom: 10px;"></div>
+    
+    <!-- Form content, hidden initially when minimized -->
+    <div id="complaint-content" class="complaint-content">
+        <form id="complaint-form" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <label for="phone_number">Phone Number</label>
+                <input type="tel" id="phone_number" name="phone_number" class="form-control" placeholder="Your Phone Number" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" class="form-control" placeholder="Your Complaint" required></textarea>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="submit-btn">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <footer class="text-center ">
+        <p>&copy; 2024 MC human resorsies | All Rights Reserved</p>
+    </footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        function toggleComplaintBox() {
+            var complaintBox = $('#complaint-box');
+            var complaintContent = $('#complaint-content');
+            var toggleButton = $('#toggle-button');
+            var headerText = $('#header-text');
+
+            if (complaintBox.hasClass('expanded')) {
+                // Minimize the box
+                complaintContent.stop().slideUp(300, function() {
+                    complaintBox.removeClass('expanded').addClass('minimized');
+                    toggleButton.hide();  // Hide the minus sign
+                    headerText.text('📩'); // Only emoji
+                });
+            } else {
+                // Expand the box
+                complaintBox.removeClass('minimized').addClass('expanded');
+                complaintContent.stop().slideDown(300);
+                toggleButton.show();  // Show the minus sign
+                headerText.text('📩 Complaint Box'); // Set header text
+            }
+        }
+
+        // Bind the toggle function to the header click
+        $('.complaint-box-header').click(function() {
+            toggleComplaintBox();
+        });
+
+        // Handle form submission via AJAX
+        $('#complaint-form').on('submit', function(event) {
+            event.preventDefault();  // Prevent default form submission
+
+            $.ajax({
+                type: 'POST',
+                url: "{% url 'complaint_submit' %}",
+                data: {
+                    name: $('#name').val(),
+                    phone_number: $('#phone_number').val(),
+                    email: $('#email').val(),
+                    message: $('#message').val(),
+                    csrfmiddlewaretoken: '{{ csrf_token }}'
+                },
+                success: function(response) {
+                    $('#success-message').text('Your complaint has been submitted successfully!').show();
+                    $('#complaint-form').trigger('reset'); // Clear the form fields
+                    setTimeout(function() {
+                        $('#success-message').fadeOut(); // Hide success message after 3 seconds
+                    }, 3000);
+                },
+                error: function(xhr, status, error) {
+                    console.log('Error:', error);
+                }
+            });
+        });
+    });
+</script>
+
+    
+    <script>
+        // Automatically hide messages after 4 seconds and remove them from the DOM
+        setTimeout(function() {
+            let alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                alert.classList.add('fade-out');  // Add a fade-out effect
+                setTimeout(function() {
+                    alert.remove();  // Remove the alert from the DOM
+                }, 1000);  // Wait for fade-out animation to finish (adjust this based on your CSS transition time)
+            });
+        }, 4000);
+    </script>
+
+
+    <!-- Bootstrap JS (v5.2.3) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+
+    <!-- Custom JS -->
+    <script src="{% static 'js/scripts.js' %}"></script>
+
+    {% block js %}{% endblock %}
+</body>
+</html>

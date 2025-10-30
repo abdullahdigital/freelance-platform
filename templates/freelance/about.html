@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us{% endblock %}
+
+{% block css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #f0f8ff, #e9ecef);
+        font-family: 'Open Sans', sans-serif;
+    }
+    .about-container {
+        max-width: 900px;
+        margin: auto;
+        background-color: white;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 25px;
+        font-weight: bold;
+    }
+
+    p {
+        line-height: 1.6;
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+
+    .mission-commitment {
+        margin-top: 20px;
+        margin-bottom: 40px;
+        font-size: 1.2rem;
+    }
+
+    /* Accordion Styling */
+    .accordion-button {
+        background-color: #28a745;
+        color: white;
+        font-weight: bold;
+        border: none;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: #218838;
+        color: white;
+    }
+
+    .accordion-button:focus {
+        box-shadow: none; /* Removes the blue outline on focus */
+    }
+
+    .accordion-item {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 0.375rem;
+    }
+
+    .accordion-body {
+        color: #333;
+    }
+
+    @media (max-width: 768px) {
+        .about-container {
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+
+        .accordion-button {
+            font-size: 1rem;
+        }
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="about-container">
+    <h2>About Us</h2>
+    <p>Welcome to our platform, where opportunities and talent come together to create success. Whether you're a freelancer looking for new projects or an employer searching for top-tier talent, our goal is to make that connection seamless and rewarding.</p>
+    
+    <p class="mission-commitment">Our mission is to empower freelancers and employers by providing a space where they can connect and collaborate with ease. We are committed to ensuring a positive and productive experience for all users, helping them achieve their goals.</p>
+    
+    <div class="accordion mt-4" id="faqAccordion">
+        {% if faqs %}
+            {% for faq in faqs %}
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading{{ forloop.counter }}">
+                    <button class="accordion-button{% if forloop.first %} collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ forloop.counter }}" aria-expanded="true" aria-controls="collapse{{ forloop.counter }}">
+                        {{ faq.question }}
+                    </button>
+                </h2>
+                <div id="collapse{{ forloop.counter }}" class="accordion-collapse collapse{% if forloop.first %} show{% endif %}" aria-labelledby="heading{{ forloop.counter }}" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        {{ faq.answer }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No FAQs available at the moment.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

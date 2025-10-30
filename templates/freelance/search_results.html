@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results for "{{ query }}"{% endblock %}
+
+{% block css %}
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    h2 {
+        font-size: 3rem;
+    }
+    p {
+        font-size: 1.3rem;
+    }
+
+    /* Card Styles */
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Centering the results */
+    .results-wrapper {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    /* Spacing */
+    .mb-5 {
+        margin-bottom: 3rem !important;
+    }
+
+    /* For mobile responsiveness */
+    @media (max-width: 767px) {
+        h2 {
+            font-size: 2rem;
+        }
+        .container {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+    }
+
+    /* Footer styling */
+    footer {
+        margin-top: auto; /* Pushes footer to the bottom of the page */
+        padding: 1rem 0;
+        background-color: #f8f9fa; /* Light background for footer */
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="container ">
+    <h2 class="text-center mb-4">Search Results for "{{ query }}"</h2>
+
+    <!-- Manually written message -->
+    <p class="text-center">
+        Your search results for "{{ query }}" are displayed below.
+    </p>
+
+    <!-- Freelancer Profile Results (only freelancers, not employers) -->
+    {% if profiles %}
+        <h3 class="text-center mb-3">Freelancers</h3>
+        <div class="results-wrapper">
+            {% for profile in profiles %}
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4 d-flex align-items-stretch">
+                    <div class="card text-center shadow-sm w-100 h-100">
+                        {% if profile.profile_image %}
+                            <img src="{{ profile.profile_image.url }}" class="card-img-top img-fluid" alt="Profile Image" style="max-height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ profile.user.username }}</h5>
+                            <p class="card-text">{{ profile.bio|truncatewords:20 }}</p>
+                            <a href="{% url 'profile_detail' profile.user.id %}" class="btn btn-primary">View Profile</a>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <small>
+                                Skills: {{ profile.skills }}<br>
+                                Hourly Rate: ${{ profile.hourly_rate }}<br>
+                                Services: {{ profile.services|truncatewords:10 }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center mt-4">No freelancers found matching your search. Please try different keywords.</p>
+    {% endif %}
+
+    <!-- Category Results -->
+    {% if categories %}
+        <h3 class="text-center mt-5 mb-3">Categories</h3>
+        <div class="results-wrapper">
+            {% for category in categories %}
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4 d-flex align-items-stretch">
+                    <div class="card text-center shadow-sm w-100 h-100">
+                        {% if category.image %}
+                            <img src="{{ category.image.url }}" class="card-img-top img-fluid" alt="{{ category.name }}" style="max-height: 200px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ category.name }}</h5>
+                            <p class="card-text">{{ category.details|truncatewords:20 }}</p>
+                            <a href="{% url 'view_gigs' category.slug %}" class="btn btn-primary">View Gigs</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center mt-4">No categories found for your search. Consider exploring other options.</p>
+    {% endif %}
+</div>
+{% endblock %}

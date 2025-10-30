@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #6b8e23, #a2c2e6);
+    }
+
+    .card {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .card-header {
+        background-color: #ffffff;
+        color: #333;
+        padding: 20px;
+    }
+
+    .card-body {
+        background-color: #ffffff;
+        padding: 20px;
+    }
+
+    .form-group label {
+        font-weight: bold;
+    }
+
+    .form-control {
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        box-shadow: none;
+    }
+
+    .form-control:focus {
+        border-color: #6b8e23;
+        box-shadow: 0 0 0 0.2rem rgba(107, 142, 35, 0.25);
+    }
+
+    .btn-primary {
+        background-color: #6b8e23;
+        border-color: #6b8e23;
+    }
+
+    .btn-primary:hover {
+        background-color: #5a7d1a;
+        border-color: #4a6f14;
+    }
+
+    .img-fluid {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .rounded-circle {
+        border-radius: 50%;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .form-check-input {
+        margin-right: 0.5rem;
+    }
+
+    .form-check-label {
+        margin-bottom: 0;
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header text-center">
+                    {% if profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" class="img-fluid rounded-circle mb-3" 
+                        alt="Profile Image" style="width: 150px; height: 150px;">
+                    {% endif %}
+                    <h3>{{ user.username }}'s Profile</h3>
+                </div>
+                <div class="card-body">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-success">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- Profile Picture -->
+                        <div class="form-group text-center">
+                            <label for="id_profile_image">Profile Picture</label>
+                            <input type="file" name="profile_image" class="form-control-file" id="id_profile_image" autocomplete="off">
+                        </div>
+
+                        <!-- Bio -->
+                        <div class="form-group">
+                            <label for="id_bio">Bio</label>
+                            <textarea class="form-control" name="bio" id="id_bio" autocomplete="on">{{ profile.bio }}</textarea>
+                        </div>
+
+                        <!-- Skills -->
+                        <div class="form-group">
+                            <label for="id_skills">Skills</label>
+                            <input type="text" class="form-control" name="skills" id="id_skills" value="{{ profile.skills }}" autocomplete="on">
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="form-group">
+                            <label for="id_experience">Experience</label>
+                            <textarea class="form-control" name="experience" id="id_experience" autocomplete="on">{{ profile.experience }}</textarea>
+                        </div>
+
+                        <!-- Hourly Rate -->
+                        <div class="form-group">
+                            <label for="id_hourly_rate">Hourly Rate (USD)</label>
+                            <input type="number" class="form-control" name="hourly_rate" id="id_hourly_rate" value="{{ profile.hourly_rate }}" autocomplete="off">
+                        </div>
+
+                        <!-- Services -->
+                        <div class="form-group">
+                            <label for="id_services">Services Offered</label>
+                            <textarea class="form-control" name="services" id="id_services" autocomplete="on">{{ profile.services }}</textarea>
+                        </div>
+
+                        <!-- Portfolio Link -->
+                        <div class="form-group">
+                            <label for="id_portfolio_link">Portfolio Link</label>
+                            <input type="url" class="form-control" name="portfolio_link" id="id_portfolio_link" value="{{ profile.portfolio_link }}" autocomplete="on">
+                        </div>
+
+                        <!-- Languages -->
+                        <div class="form-group">
+                            <label for="id_languages">Languages Spoken</label>
+                            <input type="text" class="form-control" name="languages" id="id_languages" value="{{ profile.languages }}" autocomplete="on">
+                        </div>
+
+                        <!-- Certifications -->
+                        <div class="form-group">
+                            <label for="id_certifications">Certifications</label>
+                            <textarea class="form-control" name="certifications" id="id_certifications" autocomplete="on">{{ profile.certifications }}</textarea>
+                        </div>
+
+                        <!-- Categories (Checkboxes) -->
+                        <div class="form-group">
+                            <label for="id_categories">Categories</label>
+                            {% for category in categories %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="categories" 
+                                    id="id_category_{{ category.id }}" value="{{ category.id }}" 
+                                    {% if category in profile.categories.all %}checked{% endif %}>
+                                    <label class="form-check-label" for="id_category_{{ category.id }}">
+                                        {{ category.name|title }}
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mt-3">Save Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "admin/change_list.html" %}
+
+{% block object-tools %}
+    {{ block.super }}
+    <a href="{% url 'export_to_csv' %}" class="button btn btn-secondary">Export All Requests to CSV</a>
+{% endblock %}

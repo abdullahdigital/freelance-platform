@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block css %}
+<style>
+    body {
+        background: linear-gradient(135deg, #8db600, #b0cfe1); /* Soften gradient */
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .container {
+        max-width: 600px;
+        margin: auto;
+        padding: 0px;
+        flex-grow: 1;
+    }
+    
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .form-control {
+        border-radius: 0.5rem;
+        border: 1px solid #ccc;
+        padding: 12px; 
+    }
+    
+    .form-control:focus {
+        border-color: #6b8e23;
+        box-shadow: 0 0 5px rgba(107, 142, 35, 0.5);
+    }
+    
+    .btn-primary1 {
+        background-color: #6b8e23;
+        border-color: #6b8e23;
+        color: white;
+        border-radius: 0.5rem;
+        padding: 12px 0; /* Improved button padding */
+    }
+    
+    .btn-primary1:hover {
+        background-color: #5a7d1f;
+        border-color: #5a7d1f;
+    }
+    
+    .form-group label {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .btn-block {
+        padding: 12px;
+    }
+    
+    p {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    a {
+        color: #6b8e23;
+        font-weight: bold;
+    }
+    
+    a:hover {
+        color: #4a6b18;
+    }
+
+    footer {
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        padding: 15px;
+        width: 100%;
+        margin-top: auto; /* Ensures it sticks to the bottom */
+        box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    footer a {
+        color: #a2c2e6;
+        text-decoration: none;
+    }
+
+    footer a:hover {
+        color: #8db600;
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 10px;
+        }
+        
+        .btn-primary1 {
+            font-size: 1rem;
+        }
+    }
+    h2{
+        font-size:3rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Login to Your Account</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" role="alert" id="alert-{{ forloop.counter }}">
+            <strong>{{ message.tags|capfirst }}:</strong> {{ message }}
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" id="loginForm">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_email">Email</label>
+            <input type="email" class="form-control" id="id_email" name="email" placeholder="Email" value="{{ form.email.value|default:'' }}">
+        </div>
+        <div class="form-group">
+            <label for="id_password">Password</label>
+            <input type="password" class="form-control" id="id_password" name="password" placeholder="Password">
+        </div>
+        <button type="submit" class="btn btn-primary1 btn-block mt-4">Login</button>
+        <p>Don't have an account? <a href="{% url 'signup' %}">Sign up here</a></p>
+    </form>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var alerts = document.querySelectorAll('.alert-success');
+        alerts.forEach(function(alert) {
+            setTimeout(function() {
+                alert.style.opacity = '0';
+                setTimeout(function() {
+                    alert.style.display = 'none';
+                }, 500);
+            }, 5000); // 5 seconds
+        });
+    });
+</script>
+{% endblock %}
+
+<!-- Improved Footer -->
+{% block footer %}
+<footer>
+    <p>&copy; 2024 Your Platform. All rights reserved. <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+</footer>
+{% endblock %}

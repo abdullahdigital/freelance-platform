@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}MC Human Resources{% endblock %}
+
+{% block css %}
+<style>
+    /* General Styling */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+    h2{
+        font-size: 2.7rem;
+    }
+    .intro-text{
+        font-size: x-large;
+    }
+    /* Card Styling */
+    .category-box {
+        border: 1px solid #ddd;
+        border-radius: 15px;
+        padding: 20px;
+        background-color: #fff;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+    
+    .category-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .category-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+    
+    .category-name {
+        font-size: 1.25rem;
+        margin: 15px 0;
+        color: #333;
+    }
+    
+    .category-details {
+        font-size: 0.875rem;
+        color: #666;
+        margin-bottom: 15px;
+        min-height: 50px;
+    }
+    
+    .btn-success {
+        background-color: #28a745;
+        border: none;
+        border-radius: 50px;
+        padding: 10px 25px;
+        transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    
+    .btn-success:hover {
+        background-color: #218838;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Layout for Cards */
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+    
+    .col-md-3 {
+        flex: 1 1 calc(25% - 20px); /* Default to 4 cards per row */
+        max-width: calc(25% - 20px);
+        box-sizing: border-box;
+        display: flex;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .col-md-3 {
+            flex: 1 1 calc(50% - 20px); /* 2 cards per row for medium and small screens */
+            max-width: calc(50% - 20px);
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .col-md-3 {
+            flex: 1 1 100%; /* 1 card per row for extra-small screens */
+            max-width: 100%;
+        }
+    }    
+    /* Heading Style */
+    .category-heading {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 30px;
+        color: #333;
+        text-transform: uppercase;
+    }
+    
+    /* Pagination */
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+    
+    .pagination .step-links {
+        display: flex;
+        gap: 15px;
+    }
+    
+    .pagination a {
+        padding: 10px 20px;
+        border-radius: 50px;
+        background-color: #28a745;
+        color: white;
+        text-decoration: none;
+        transition: background-color 0.3s ease, box-shadow 0.3s;
+    }
+    
+    .pagination a:hover {
+        background-color: #218838;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .pagination .current {
+        padding: 10px 20px;
+        border-radius: 50px;
+        background-color: #6c757d;
+        color: white;
+        font-weight: bold;
+    }
+    
+    /* Pagination buttons smaller on small screens */
+    @media (max-width: 576px) {
+        .pagination a, .pagination .current {
+            padding: 10px 4px;
+            font-size: 0.875rem;
+        }
+    }
+    .category-details{
+        font-size: 0.9rem;
+    }
+    .homePage{
+        margin-top:-1.2rem !important;
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+    <div class="container mt-0">    
+<!-- Show image only on page 1 -->
+{% if page_obj.number == 1 %}
+    <div class="text-center mb-1 homePage">
+        <img src="{% static 'img/red.jpg' %}" alt="Homepage Image" class="img-fluid " style="width: 75%; max-height: 80%; object-fit: contain; border-radius: 10px;">
+    </div>
+{% endif %}
+
+
+
+        <!-- Centered Category Heading -->
+        <h2 class="category-heading">Categories</h2>
+
+        <div class="row equal-height">
+            {% for category in page_obj %}
+                <div class="col-md-3 d-flex align-items-stretch">
+                    <div class="category-box w-100">
+                        {% if category.image %}
+                            <img src="{{ category.image.url }}" alt="{{ category.name }}" class="category-image" loading="lazy">
+                        {% endif %}
+                        <h2 class="category-name ">{{ category.name|capfirst }}</h2>
+                        <p class="category-details">{{ category.details|truncatewords:20 }}</p>
+                        <a href="{% url 'view_gigs' category.slug %}" class="btn btn-success mt-auto">View Gigs</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination mt-4">
+            <span class="step-links">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1">&laquo; First</a>
+                    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                {% endif %}
+
+                <span class="current">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+                {% endif %}
+            </span>
+        </div>
+    </div>
+{% endblock %}
